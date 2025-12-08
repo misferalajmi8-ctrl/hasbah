@@ -47,3 +47,31 @@ export const insertUserSchema = createInsertSchema(users).omit({
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+export const cartItemSchema = z.object({
+  productId: z.string(),
+  name: z.string(),
+  price: z.number(),
+  size: z.string(),
+  quantity: z.number().min(1),
+  imageUrl: z.string(),
+});
+
+export type CartItem = z.infer<typeof cartItemSchema>;
+
+export const orderSchema = z.object({
+  items: z.array(cartItemSchema),
+  shippingInfo: z.object({
+    firstName: z.string().min(1, "First name is required"),
+    lastName: z.string().min(1, "Last name is required"),
+    email: z.string().email("Invalid email address"),
+    address: z.string().min(1, "Address is required"),
+    city: z.string().min(1, "City is required"),
+    state: z.string().min(1, "State is required"),
+    zipCode: z.string().min(5, "ZIP code is required"),
+    country: z.string().min(1, "Country is required"),
+  }),
+  total: z.number(),
+});
+
+export type Order = z.infer<typeof orderSchema>;
